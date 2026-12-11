@@ -1,4 +1,4 @@
-
+```groovy
 pipeline {
     agent any
 
@@ -66,5 +66,41 @@ pipeline {
                 }
             }
         }
+
+        stage('Deploy to EC2') {
+            steps {
+                withCredentials([sshUserPrivateKey(
+                    credentialsId: 'ec2-ssh-key',
+                    keyFileVariable: 'SSH_KEY',
+                    usernameVariable: 'SSH_USER'
+                )]) {
+                    sh '''
+                        ssh -i "$SSH_KEY" \
+                            -o IdentitiesOnly=yes \
+                            -o StrictHostKeyChecking=accept-new \
+                            "$SSH_USER@52.72.147.31" \
+                            "bash -s -- '${BUILD_NUMBER}'" <<'REMOTE'
+                        set -e
+
+                        IMAGE_TAG="$1"
+                        IMAGE="gowthamidakkili/python-devops-app:$IMAGE_TAG"
+
+                        sudo docker pull "$IMAGE"
+
+                        sudo docker rm -f python-devops-app || true
+
+                        sudo docker run -d \
+                            --name python-devops-app \
+                            -p 80:5000 \
+                            --restart unless-stopped \
+                            "$IMAGE"
+
+                        echo "Application deployed successfully!"
+                        REMOTE
+                    '''
+                }
+            }
+        }
     }
 }
+```
