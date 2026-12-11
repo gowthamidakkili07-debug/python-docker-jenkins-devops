@@ -44,6 +44,27 @@ pipeline {
                 echo 'Docker image built successfully!'
             }
         }
+
+        stage('Push Image to Docker Hub') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-credentials',
+                    usernameVariable: 'DOCKERHUB_USER',
+                    passwordVariable: 'DOCKERHUB_TOKEN'
+                )]) {
+                    sh '''
+                        echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USER" --password-stdin
+
+                        docker tag python-devops-app:${BUILD_NUMBER} $DOCKERHUB_USER/python-devops-app:${BUILD_NUMBER}
+                        docker tag python-devops-app:${BUILD_NUMBER} $DOCKERHUB_USER/python-devops-app:latest
+
+                        docker push $DOCKERHUB_USER/python-devops-app:${BUILD_NUMBER}
+                        docker push $DOCKERHUB_USER/python-devops-app:latest
+
+                        docker logout
+                    '''
+                }
+            }
+        }
     }
 }
-
