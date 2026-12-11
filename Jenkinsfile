@@ -1,18 +1,24 @@
 pipeline {
     agent any
 
+    options {
+        skipDefaultCheckout(true)
+    }
+
     stages {
         stage('Checkout') {
             steps {
-                echo 'Source code is available in the workspace.'
+                checkout scm
             }
         }
 
-        stage('Build Information') {
+        stage('Verify Source') {
             steps {
-                echo 'Python Docker Jenkins project'
-                sh 'python3 --version'
+                sh 'pwd'
                 sh 'ls -la'
+                sh 'test -f app.py'
+                sh 'test -f Dockerfile'
+                echo 'Source files verified successfully!'
             }
         }
     }
