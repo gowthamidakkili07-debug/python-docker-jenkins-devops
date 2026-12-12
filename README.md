@@ -52,7 +52,7 @@ https://github.com/gowthamidakkili07-debug/python-docker-jenkins-devops
 https://hub.docker.com/r/gowthamidakkili/python-devops-app
 ## Project Documentation
 
-[View Detailed Project Documentation (PDF)](Project%20Documentation_%20Python%20Application%20with%20Docker%20and%20Jenkins%20CI-CD.pdf)
+https://github.com/gowthamidakkili07-debug/python-docker-jenkins-devops/blob/main/Project%20Documentation_%20Python%20Application%20with%20Docker%20and%20Jenkins%20CI_CD.pdf
 
 ## Run the Application Locally
 
